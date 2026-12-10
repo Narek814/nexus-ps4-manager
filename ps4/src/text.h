@@ -2,6 +2,8 @@
 #include <SDL2/SDL.h>
 #include <ft2build.h>
 #include FT_FREETYPE_H
+// Системная FreeType PS4 экспортирует часть функций иначе; прототипы — в proto-include.h тулчейна.
+#include <proto-include.h>
 #include <cstdint>
 #include <string>
 #include <vector>
