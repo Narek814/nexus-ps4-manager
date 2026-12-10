@@ -5,14 +5,30 @@ on:
   workflow_dispatch:
 jobs:
   pkg:
-    runs-on: ubuntu-latest
-    container:
-      image: openorbisofficial/toolchain:latest
-      options: --user root
+    runs-on: ubuntu-22.04
+    env:
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1'
     steps:
       - uses: actions/checkout@v4
-      - name: Toolchain info
-        run: ls -la $OO_PS4_TOOLCHAIN/bin/linux || true; for t in create-fself create-gp4 PkgTool.Core; do command -v $t || find / -name "$t*" -type f 2>/dev/null | head -3; done
+      - name: Install clang/lld
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq clang lld
+      - name: Install OpenOrbis toolchain (latest release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/oo" && cd "$RUNNER_TEMP/oo"
+          gh release view -R OpenOrbis/OpenOrbis-PS4-Toolchain --json tagName,assets --jq '.tagName, .assets[].name'
+          gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain --clobber
+          ls -la
+          for f in *.tar.gz *.tgz; do if [ -f "$f" ]; then tar xzf "$f"; fi; done
+          for f in *.zip; do if [ -f "$f" ]; then unzip -q -o "$f"; fi; done
+          FSELF=$(find "$RUNNER_TEMP/oo" -path '*bin/linux/create-fself' | head -n1)
+          test -n "$FSELF"
+          ROOT=$(dirname "$(dirname "$(dirname "$FSELF")")")
+          chmod +x "$ROOT"/bin/linux/*
+          echo "OO_PS4_TOOLCHAIN=$ROOT" >> "$GITHUB_ENV"
+          echo "toolchain: $ROOT"
+          ls "$ROOT/bin/linux"
       - name: Build PKG
         working-directory: ps4
         run: make

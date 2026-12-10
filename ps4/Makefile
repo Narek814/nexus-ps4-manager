@@ -29,7 +29,10 @@ pkg.gp4: eboot.bin sce_sys/about/right.sprx sce_sys/param.sfo sce_sys/icon0.png 
 	$(BIN)/create-gp4 -out $@ --content-id=$(CONTENT_ID) --files "$^"
 
 # Служебные модули берутся из установленного тулчейна.
-sce_sys/about/right.sprx sce_module/%.prx:
+sce_sys/about/right.sprx:
+	cp "$$(find $(TOOLCHAIN) -name right.sprx | head -n1)" $@
+
+sce_module/%.prx:
 	cp "$$(find $(TOOLCHAIN) -name $(notdir $@) | head -n1)" $@
 
 sce_sys/param.sfo: Makefile
