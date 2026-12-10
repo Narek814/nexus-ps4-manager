@@ -6,7 +6,9 @@ on:
 jobs:
   pkg:
     runs-on: ubuntu-latest
-    container: openorbisofficial/toolchain:latest
+    container:
+      image: openorbisofficial/toolchain:latest
+      options: --user root
     steps:
       - uses: actions/checkout@v4
       - name: Build PKG
