@@ -11,6 +11,8 @@ jobs:
       options: --user root
     steps:
       - uses: actions/checkout@v4
+      - name: Toolchain info
+        run: ls -la $OO_PS4_TOOLCHAIN/bin/linux || true; for t in create-fself create-gp4 PkgTool.Core; do command -v $t || find / -name "$t*" -type f 2>/dev/null | head -3; done
       - name: Build PKG
         working-directory: ps4
         run: make
