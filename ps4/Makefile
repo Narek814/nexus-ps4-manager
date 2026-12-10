@@ -11,7 +11,8 @@ INTDIR      := build
 ASSETS      := $(wildcard assets/fonts/*)
 MODULES     := sce_module/libc.prx sce_module/libSceFios2.prx
 CPPFILES    := $(wildcard src/*.cpp)
-OBJS        := $(patsubst src/%.cpp,$(INTDIR)/%.o,$(CPPFILES))
+COREFILES   := $(wildcard core/*.cpp)
+OBJS        := $(patsubst src/%.cpp,$(INTDIR)/%.o,$(CPPFILES)) $(patsubst core/%.cpp,$(INTDIR)/core_%.o,$(COREFILES))
 
 CFLAGS      := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c -O2 -Wall -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include
 CXXFLAGS    := $(CFLAGS) -std=gnu++17 -isystem $(TOOLCHAIN)/include/c++/v1
@@ -52,7 +53,16 @@ eboot.bin: $(OBJS)
 	ld.lld $(OBJS) -o $(INTDIR)/nexus.elf $(LDFLAGS)
 	$(BIN)/create-fself -in=$(INTDIR)/nexus.elf -out=$(INTDIR)/nexus.oelf --eboot "eboot.bin" --paid 0x3800000000000011
 
-$(INTDIR)/%.o: src/%.cpp $(wildcard src/*.h)
+$(INTDIR)/%.o: src/%.cpp $(wildcard src/*.h) $(wildcard core/*.h)
 	clang++ $(CXXFLAGS) -o $@ $<
 
-.PHONY: all
+$(INTDIR)/core_%.o: core/%.cpp $(wildcard core/*.h)
+	clang++ $(CXXFLAGS) -o $@ $<
+
+# Тесты ядра на хост-машине (Linux), без тулчейна PS4.
+test:
+	mkdir -p build-tests
+	g++ -std=gnu++17 -Wall -Wextra -O1 -g -fsanitize=address,undefined $(COREFILES) tests/core_tests.cpp -o build-tests/core_tests
+	./build-tests/core_tests
+
+.PHONY: all test
