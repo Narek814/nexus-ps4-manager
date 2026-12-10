@@ -28,7 +28,7 @@ static void Fatal(const char* what) {
 int main() {
     setvbuf(stdout, nullptr, _IONBF, 0);
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_JOYSTICK) != 0) Fatal("SDL_Init");
-    if (sceSysmoduleLoadModule(0x009A /* libSceFreeTypeOl */) < 0) Fatal("freetype module");
+    if (sceSysmoduleLoadModule(ORBIS_SYSMODULE_FREETYPE_OL) < 0) Fatal("freetype module");
     FT_Library ft;
     if (FT_Init_FreeType(&ft) != 0) Fatal("FT_Init_FreeType");
 
