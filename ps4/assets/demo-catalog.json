@@ -1,0 +1,1512 @@
+{
+ "formatVersion": 1,
+ "source": "demo",
+ "games": [
+  {
+   "title": "Тёмный Горизонт (демо)",
+   "genre": "Платформер",
+   "releaseYear": 2014,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90010",
+     "region": "europe",
+     "sizeBytes": 26843545600,
+     "languages": []
+    }
+   ]
+  },
+  {
+   "title": "Тёмный Drift (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2020,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90020",
+     "region": "europe",
+     "sizeBytes": 7516192768,
+     "languages": []
+    }
+   ]
+  },
+  {
+   "title": "Тёмный Echo (демо)",
+   "genre": "RPG",
+   "releaseYear": 2014,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90030",
+     "region": "europe",
+     "sizeBytes": 5368709120,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Звёздный Пустошь (демо)",
+   "genre": "Экшен",
+   "releaseYear": 2023,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90040",
+     "region": "europe",
+     "sizeBytes": 40802189312,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Последний Рубеж (демо)",
+   "genre": "Платформер",
+   "releaseYear": 2018,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90050",
+     "region": "europe",
+     "sizeBytes": 26843545600,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90051",
+     "region": "america",
+     "sizeBytes": 7516192768,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Последний Горизонт (демо)",
+   "genre": "Экшен",
+   "releaseYear": 2022,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90060",
+     "region": "europe",
+     "sizeBytes": 53687091200,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90061",
+     "region": "america",
+     "sizeBytes": 47244640256,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Последний Протокол (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2015,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90070",
+     "region": "europe",
+     "sizeBytes": 6442450944,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90071",
+     "region": "america",
+     "sizeBytes": 20401094656,
+     "languages": []
+    }
+   ]
+  },
+  {
+   "title": "Последний Пустошь (демо)",
+   "genre": "Гонки",
+   "releaseYear": 2016,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90080",
+     "region": "europe",
+     "sizeBytes": 25769803776,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90081",
+     "region": "america",
+     "sizeBytes": 54760833024,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Последний Echo (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2019,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90090",
+     "region": "europe",
+     "sizeBytes": 39728447488,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90091",
+     "region": "america",
+     "sizeBytes": 50465865728,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "es",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Neon Рубеж (демо)",
+   "genre": "Гонки",
+   "releaseYear": 2014,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90100",
+     "region": "europe",
+     "sizeBytes": 11811160064,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90101",
+     "region": "america",
+     "sizeBytes": 19327352832,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Neon Пустошь (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2020,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90110",
+     "region": "europe",
+     "sizeBytes": 28991029248,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Iron Рубеж (демо)",
+   "genre": "RPG",
+   "releaseYear": 2015,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90120",
+     "region": "europe",
+     "sizeBytes": 32212254720,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Silent Рубеж (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2021,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90130",
+     "region": "europe",
+     "sizeBytes": 9663676416,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90131",
+     "region": "america",
+     "sizeBytes": 60129542144,
+     "languages": []
+    }
+   ]
+  },
+  {
+   "title": "Silent Протокол (демо)",
+   "genre": "Платформер",
+   "releaseYear": 2018,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90140",
+     "region": "europe",
+     "sizeBytes": 11811160064,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "es",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "es",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90141",
+     "region": "america",
+     "sizeBytes": 53687091200,
+     "languages": []
+    }
+   ]
+  },
+  {
+   "title": "Silent Kingdom (демо)",
+   "genre": "Спорт",
+   "releaseYear": 2017,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90150",
+     "region": "europe",
+     "sizeBytes": 25769803776,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "official",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Silent Echo (демо)",
+   "genre": "Платформер",
+   "releaseYear": 2021,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90160",
+     "region": "europe",
+     "sizeBytes": 56908316672,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90161",
+     "region": "america",
+     "sizeBytes": 15032385536,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "fr",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Хроники Kingdom (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2023,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90170",
+     "region": "europe",
+     "sizeBytes": 7516192768,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "es",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "es",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      }
+     ]
+    },
+    {
+     "cusa": "CUSA90171",
+     "region": "america",
+     "sizeBytes": 16106127360,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "es",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Хроники Пустошь (демо)",
+   "genre": "Хоррор",
+   "releaseYear": 2017,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90180",
+     "region": "europe",
+     "sizeBytes": 64424509440,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shadow Legacy (демо)",
+   "genre": "RPG",
+   "releaseYear": 2016,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90190",
+     "region": "europe",
+     "sizeBytes": 56908316672,
+     "languages": []
+    },
+    {
+     "cusa": "CUSA90191",
+     "region": "america",
+     "sizeBytes": 51539607552,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": false,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "community",
+       "source": "demo-2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shadow Горизонт (демо)",
+   "genre": "Стратегия",
+   "releaseYear": 2016,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90200",
+     "region": "europe",
+     "sizeBytes": 56908316672,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "pl",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shadow Пустошь (демо)",
+   "genre": "Стратегия",
+   "releaseYear": 2016,
+   "description": "Демонстрационная запись для проверки интерфейса. Не является реальной игрой. Положите свой каталог JSON, чтобы заменить демо-данные.",
+   "editions": [
+    {
+     "cusa": "CUSA90210",
+     "region": "europe",
+     "sizeBytes": 37580963840,
+     "languages": [
+      {
+       "language": "ru",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "subtitles",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "ru",
+       "aspect": "interface",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "en",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      },
+      {
+       "language": "de",
+       "aspect": "voice",
+       "present": true,
+       "trust": "hint",
+       "source": "demo"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -6,3 +6,4 @@ sce_sys/param.sfo
 sce_sys/about/right.sprx
 sce_module/*.prx
 build-tests/
+build-desktop/

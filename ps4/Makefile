@@ -4,17 +4,19 @@ VERSION     := 01.00
 TITLE_ID    := NXPS00001
 CONTENT_ID  := IV0000-NXPS00001_00-NEXUSPS4MANAGER0
 
-LIBS        := -lc -lkernel -lc++ -lSceUserService -lSceVideoOut -lSceAudioOut -lScePad -lSceSysmodule -lSceFreeType -lSDL2
+LIBS        := -lc -lkernel -lc++ -lSceUserService -lSceVideoOut -lSceAudioOut -lScePad -lSceSysmodule -lSceFreeType -lSceNet -lSceSsl -lSceHttp -lSceBgft -lSceAppInstUtil -lSDL2
 
 TOOLCHAIN   := $(OO_PS4_TOOLCHAIN)
 INTDIR      := build
-ASSETS      := $(wildcard assets/fonts/*)
+ASSETS      := $(wildcard assets/fonts/*) assets/demo-catalog.json
 MODULES     := sce_module/libc.prx sce_module/libSceFios2.prx
 CPPFILES    := $(wildcard src/*.cpp)
 COREFILES   := $(wildcard core/*.cpp)
-OBJS        := $(patsubst src/%.cpp,$(INTDIR)/%.o,$(CPPFILES)) $(patsubst core/%.cpp,$(INTDIR)/core_%.o,$(COREFILES))
+UIFILES     := $(wildcard ui/*.cpp) $(wildcard platform/*.cpp)
+OBJS        := $(patsubst src/%.cpp,$(INTDIR)/%.o,$(CPPFILES)) $(patsubst core/%.cpp,$(INTDIR)/core_%.o,$(COREFILES)) \
+              $(patsubst ui/%.cpp,$(INTDIR)/ui_%.o,$(filter ui/%,$(UIFILES))) $(patsubst platform/%.cpp,$(INTDIR)/plat_%.o,$(filter platform/%,$(UIFILES)))
 
-CFLAGS      := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c -O2 -Wall -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include
+CFLAGS      := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c -O2 -Wall -D__PS4__ -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include
 CXXFLAGS    := $(CFLAGS) -std=gnu++17 -isystem $(TOOLCHAIN)/include/c++/v1
 LDFLAGS     := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS) $(TOOLCHAIN)/lib/crt1.o
 BIN         := $(TOOLCHAIN)/bin/linux
@@ -53,10 +55,18 @@ eboot.bin: $(OBJS)
 	ld.lld $(OBJS) -o $(INTDIR)/nexus.elf $(LDFLAGS)
 	$(BIN)/create-fself -in=$(INTDIR)/nexus.elf -out=$(INTDIR)/nexus.oelf --eboot "eboot.bin" --paid 0x3800000000000011
 
-$(INTDIR)/%.o: src/%.cpp $(wildcard src/*.h) $(wildcard core/*.h)
+HEADERS     := $(wildcard core/*.h) $(wildcard ui/*.h) $(wildcard platform/*.h)
+
+$(INTDIR)/%.o: src/%.cpp $(HEADERS)
 	clang++ $(CXXFLAGS) -o $@ $<
 
-$(INTDIR)/core_%.o: core/%.cpp $(wildcard core/*.h)
+$(INTDIR)/core_%.o: core/%.cpp $(HEADERS)
+	clang++ $(CXXFLAGS) -o $@ $<
+
+$(INTDIR)/ui_%.o: ui/%.cpp $(HEADERS)
+	clang++ $(CXXFLAGS) -Ithird_party -o $@ $<
+
+$(INTDIR)/plat_%.o: platform/%.cpp $(HEADERS)
 	clang++ $(CXXFLAGS) -o $@ $<
 
 # Тесты ядра на хост-машине (Linux), без тулчейна PS4.
@@ -67,4 +77,10 @@ test:
 	./build-tests/core_tests
 	./build-tests/io_tests
 
-.PHONY: all test
+# Отладочная сборка интерфейса для Linux (нужны libsdl2-dev и libfreetype-dev).
+desktop:
+	mkdir -p build-tests
+	g++ -std=gnu++17 -Wall -Wextra -O1 -g -fsanitize=address,undefined -pthread -Ithird_party $$(sdl2-config --cflags) $$(pkg-config --cflags freetype2) \
+	    $(COREFILES) $(wildcard ui/*.cpp) desktop/main.cpp $$(sdl2-config --libs) $$(pkg-config --libs freetype2) -o build-tests/nexus-desktop
+
+.PHONY: all test desktop

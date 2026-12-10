@@ -1,28 +1,40 @@
-// Nexus PS4 Manager — шаг 1: проверка запуска, отрисовки кириллицы и геймпада на консоли.
+// Nexus PS4 Manager — точка входа на PS4: SDL, геймпад, главный цикл интерфейса.
 #include <SDL2/SDL.h>
-#include <orbis/libkernel.h>
 #include <orbis/Sysmodule.h>
+#include <orbis/libkernel.h>
+
 #include <cstdio>
 #include <string>
-#include "text.h"
 
-static const int W = 1920, H = 1080;
-static const char* kSections[] = {
-    "Главная", "Каталог игр", "Русская озвучка", "Русские субтитры", "Моя библиотека", "Загрузки", "Настройки",
-};
-static const int kSectionCount = sizeof(kSections) / sizeof(kSections[0]);
+#include "../platform/ps4_platform.h"
+#include "../ui/app.h"
+#include "../ui/font.h"
 
-// Номера кнопок SDL-порта OpenOrbis (как в официальном примере SDL2).
-enum { BTN_CROSS = 0, BTN_CIRCLE = 1, BTN_UP = 13, BTN_DOWN = 14 };
+using namespace nexus;
 
-static void Fill(SDL_Surface* s, int x, int y, int w, int h, uint32_t argb) {
-    SDL_Rect r{x, y, w, h};
-    SDL_FillRect(s, &r, argb);
+static void Fatal(const std::string& what) {
+    printf("[nexus] FATAL: %s (%s)\n", what.c_str(), SDL_GetError());
+    for (;;) sceKernelUsleep(1000000);
 }
 
-static void Fatal(const char* what) {
-    printf("[nexus] FATAL: %s (%s)\n", what, SDL_GetError());
-    for (;;) sceKernelUsleep(1000000);
+// Номера кнопок SDL-порта OpenOrbis (крестовина 13–16 проверена на консоли).
+static bool MapButton(int b, Btn* out) {
+    switch (b) {
+        case 0: *out = Btn::Cross; return true;
+        case 1: *out = Btn::Circle; return true;
+        case 2: *out = Btn::Square; return true;
+        case 3: *out = Btn::Triangle; return true;
+        case 4: *out = Btn::L1; return true;
+        case 5: *out = Btn::R1; return true;
+        case 9: *out = Btn::Options; return true;
+        case 13: *out = Btn::Up; return true;
+        case 14: *out = Btn::Down; return true;
+        case 15: *out = Btn::Left; return true;
+        case 16: *out = Btn::Right; return true;
+        case 17: *out = Btn::L2; return true;
+        case 18: *out = Btn::R2; return true;
+        default: return false;
+    }
 }
 
 int main() {
@@ -32,51 +44,27 @@ int main() {
     FT_Library ft;
     if (FT_Init_FreeType(&ft) != 0) Fatal("FT_Init_FreeType");
 
-    Font title, body, small;
-    if (!title.Load(ft, "/app0/assets/fonts/DejaVuSans-Bold.ttf", 44)) Fatal("font bold");
-    if (!body.Load(ft, "/app0/assets/fonts/DejaVuSans.ttf", 30)) Fatal("font regular");
-    if (!small.Load(ft, "/app0/assets/fonts/DejaVuSans.ttf", 22)) Fatal("font small");
-
-    SDL_Window* window = SDL_CreateWindow("Nexus", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, W, H, 0);
+    SDL_Window* window = SDL_CreateWindow("Nexus", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, kScreenW, kScreenH, 0);
     if (!window) Fatal("SDL_CreateWindow");
     SDL_Surface* screen = SDL_GetWindowSurface(window);
     if (!screen) Fatal("SDL_GetWindowSurface");
-    SDL_Joystick* pad = SDL_NumJoysticks() > 0 ? SDL_JoystickOpen(0) : nullptr;
+    if (SDL_NumJoysticks() > 0) SDL_JoystickOpen(0);
 
-    const SDL_Color text{230, 237, 243, 255}, dim{139, 152, 169, 255}, white{255, 255, 255, 255}, accent{47, 123, 255, 255};
-    int selected = 0, lastButton = -1, presses = 0;
+    static Ps4Platform platform;
+    static App app(&platform);
+    std::string err;
+    if (!app.Init(ft, "/app0/assets/fonts", &err)) Fatal(err);
 
     for (;;) {
         SDL_Event ev;
         while (SDL_PollEvent(&ev)) {
-            if (ev.type == SDL_JOYBUTTONDOWN) {
-                lastButton = ev.jbutton.button;
-                presses++;
-                if (lastButton == BTN_DOWN) selected = (selected + 1) % kSectionCount;
-                if (lastButton == BTN_UP) selected = (selected + kSectionCount - 1) % kSectionCount;
-            }
+            Btn b;
+            if (ev.type == SDL_JOYDEVICEADDED) SDL_JoystickOpen(ev.jdevice.which);
+            if (ev.type == SDL_JOYBUTTONDOWN && MapButton(ev.jbutton.button, &b)) app.Press(b);
+            if (ev.type == SDL_JOYBUTTONUP && MapButton(ev.jbutton.button, &b)) app.Release(b);
         }
-
-        Fill(screen, 0, 0, W, H, 0xFF0E141B);       // фон
-        Fill(screen, 0, 0, 420, H, 0xFF0A0F14);     // боковая панель
-        title.Draw(screen, "NEXUS", 48, 48, accent);
-        small.Draw(screen, "PS4 Manager · шаг 1", 50, 104, dim);
-        for (int i = 0; i < kSectionCount; i++) {
-            const int y = 180 + i * 72;
-            if (i == selected) Fill(screen, 24, y - 10, 372, 60, 0xFF2F7BFF);
-            body.Draw(screen, kSections[i], 52, y, i == selected ? white : dim);
-        }
-
-        title.Draw(screen, kSections[selected], 480, 48, text);
-        body.Draw(screen, "Проверка запуска: если вы видите этот экран — PKG установлен и работает.", 480, 140, text);
-        body.Draw(screen, "Крестовина ↑/↓ — выбор раздела. Кириллица: АБВГДЕЁЖЗ абвгдеёжз.", 480, 190, dim);
-        std::string padInfo = pad ? std::string("Геймпад: ") + SDL_JoystickName(pad) : "Геймпад не найден";
-        body.Draw(screen, padInfo, 480, 280, pad ? text : SDL_Color{217, 74, 74, 255});
-        body.Draw(screen, "Последняя кнопка (номер SDL): " + (lastButton < 0 ? std::string("—") : std::to_string(lastButton)) +
-                              "   нажатий: " + std::to_string(presses), 480, 330, text);
-        small.Draw(screen, "Сообщите номера кнопок ✕, ○, △, □, L1, R1, крестовины и OPTIONS — по ним настрою управление.", 480, 400, dim);
-        small.Draw(screen, "Выход — кнопка PS, затем закрыть приложение.", 480, 440, dim);
-
+        app.Tick(SDL_GetTicks());
+        app.Render(screen);
         SDL_UpdateWindowSurface(window);
         SDL_Delay(16);
     }
