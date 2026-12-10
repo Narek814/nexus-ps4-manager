@@ -5,20 +5,20 @@ on:
   workflow_dispatch:
 jobs:
   pkg:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     env:
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1'
     steps:
       - uses: actions/checkout@v4
       - name: Install clang/lld
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq clang lld
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq clang-18 lld-18 && sudo ln -sf /usr/bin/clang++-18 /usr/local/bin/clang++ && sudo ln -sf /usr/bin/clang-18 /usr/local/bin/clang && sudo ln -sf /usr/bin/ld.lld-18 /usr/local/bin/ld.lld
       - name: Install OpenOrbis toolchain (latest release)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/oo" && cd "$RUNNER_TEMP/oo"
           gh release view -R OpenOrbis/OpenOrbis-PS4-Toolchain --json tagName,assets --jq '.tagName, .assets[].name'
-          gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain --clobber
+          gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain --pattern '*.tar.gz' --clobber
           ls -la
           for f in *.tar.gz *.tgz; do if [ -f "$f" ]; then tar xzf "$f"; fi; done
           for f in *.zip; do if [ -f "$f" ]; then unzip -q -o "$f"; fi; done
