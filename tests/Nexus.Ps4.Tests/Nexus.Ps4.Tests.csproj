@@ -26,6 +26,7 @@
     <ProjectReference Include="..\..\src\Nexus.Ps4.Core\Nexus.Ps4.Core.csproj" />
     <ProjectReference Include="..\..\src\Nexus.Ps4.CusaDb\Nexus.Ps4.CusaDb.csproj" />
     <ProjectReference Include="..\..\src\Nexus.Ps4.Localization\Nexus.Ps4.Localization.csproj" />
+    <ProjectReference Include="..\..\src\Nexus.Ps4.Catalog\Nexus.Ps4.Catalog.csproj" />
   </ItemGroup>
 
 </Project>

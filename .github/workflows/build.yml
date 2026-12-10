@@ -1,0 +1,19 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build Nexus.Ps4.sln -c Release -warnaserror
+      - run: dotnet test tests/Nexus.Ps4.Tests -c Release --no-build
+      - run: dotnet publish src/Nexus.Ps4.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusPs4Manager-win-x64
+          path: out/

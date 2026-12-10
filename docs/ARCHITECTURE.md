@@ -5,7 +5,7 @@
 | Nexus.Ps4.Core | модели (Game, Edition, CusaId, LanguageFact), интерфейсы источников и репозитория | 1 ✅ |
 | Nexus.Ps4.CusaDb | SQLite + FTS5: игры, издания (CUSA), факты о языках, кэш статусов | 1 ✅ |
 | Nexus.Ps4.Localization | LocalizationResolver: факты → Подтверждено / Не подтверждено / Отсутствует | 1 ✅ |
-| Nexus.Ps4.App | WPF, тёмная тема, 8 разделов | 2 |
+| Nexus.Ps4.App | WPF, тёмная тема, 8 разделов (только разметка; логика экранов — ViewModels в Catalog) | 2 ✅ |
 | Nexus.Ps4.Catalog | сервис каталога поверх репозитория | 3 |
 | Nexus.Ps4.Metadata | плагины IMetadataSource / ILocalizationSource | 3–4 |
 | Nexus.Ps4.Library | импорт PKG, разбор заголовка и param.sfo, хэши | 5 |
