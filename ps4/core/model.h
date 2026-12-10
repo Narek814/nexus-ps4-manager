@@ -26,6 +26,14 @@ struct LanguageFact {
     std::string note;
 };
 
+// Ссылка на собственный/законно полученный файл (задаётся пользователем в JSON каталога).
+struct DownloadLink {
+    std::string url;
+    std::string label;
+    std::string sha256;          // если задан — файл проверяется после загрузки
+    std::optional<int64_t> sizeBytes;
+};
+
 struct Edition {
     std::string cusa;
     Region region = Region::Unknown;
@@ -33,6 +41,7 @@ struct Edition {
     std::optional<int64_t> sizeBytes;
     std::string source;
     std::vector<LanguageFact> languages;
+    std::vector<DownloadLink> downloads;
 };
 
 struct Game {

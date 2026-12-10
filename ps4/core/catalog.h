@@ -45,7 +45,8 @@ public:
     // Ручная отметка пользователя («я проверил»): добавляет/заменяет факт с доверием UserVerified.
     bool SetUserVerified(const std::string& cusa, const std::string& lang, LanguageAspect aspect, bool present, const std::string& when);
 
-    json::Value ToJson() const;
+    // userMarksOnly — только ручные отметки пользователя (для файла user-marks.json).
+    json::Value ToJson(bool userMarksOnly = false) const;
 
 private:
     std::vector<Game> games_;

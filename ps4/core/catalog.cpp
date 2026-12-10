@@ -121,6 +121,22 @@ LoadReport Catalog::LoadJson(const std::string& text, const std::string& fallbac
             e->source = docSource;
             r.editions++;
 
+            for (auto& jd : je["downloads"].Items()) {
+                DownloadLink l;
+                l.url = jd["url"].AsString();
+                if (l.url.compare(0, 7, "http://") != 0 && l.url.compare(0, 8, "https://") != 0) {
+                    r.errors.push_back(cusa + ": ссылка пропущена (нужен http:// или https://)");
+                    continue;
+                }
+                l.label = jd["label"].AsString();
+                l.sha256 = FoldForSearch(jd["sha256"].AsString());
+                if (!l.sha256.empty() && l.sha256.size() != 64) { r.errors.push_back(cusa + ": некорректный sha256 у ссылки"); l.sha256.clear(); }
+                if (jd["sizeBytes"].type() == json::Value::Type::Number) l.sizeBytes = (int64_t)jd["sizeBytes"].AsNumber();
+                bool dup = false;
+                for (auto& x : e->downloads) dup |= x.url == l.url;
+                if (!dup) e->downloads.push_back(l);
+            }
+
             for (auto& jl : je["languages"].Items()) {
                 auto aspect = ParseAspect(jl["aspect"].AsString());
                 std::string lang = FoldForSearch(jl["language"].AsString());
@@ -213,11 +229,11 @@ bool Catalog::SetUserVerified(const std::string& cusa, const std::string& lang, 
     return true;
 }
 
-json::Value Catalog::ToJson() const {
+json::Value Catalog::ToJson(bool userMarksOnly) const {
     using json::Value;
     Value root = Value::MakeObject();
     root.Set("formatVersion", Value::MakeNumber(1));
-    root.Set("source", Value::MakeString("ps4-export"));
+    root.Set("source", Value::MakeString(userMarksOnly ? "user" : "ps4-export"));
     Value games = Value::MakeArray();
     for (auto& g : games_) {
         Value jg = Value::MakeObject();
@@ -229,12 +245,18 @@ json::Value Catalog::ToJson() const {
         Value eds = Value::MakeArray();
         for (auto& e : g.editions) {
             Value je = Value::MakeObject();
+            if (userMarksOnly) {
+                bool any = false;
+                for (auto& f : e.languages) any |= f.trust == SourceTrust::UserVerified;
+                if (!any) continue;
+            }
             je.Set("cusa", Value::MakeString(e.cusa));
             je.Set("region", Value::MakeString(ToString(e.region)));
             if (!e.contentId.empty()) je.Set("contentId", Value::MakeString(e.contentId));
             if (e.sizeBytes) je.Set("sizeBytes", Value::MakeNumber((double)*e.sizeBytes));
             Value langs = Value::MakeArray();
             for (auto& f : e.languages) {
+                if (userMarksOnly && f.trust != SourceTrust::UserVerified) continue;
                 Value jl = Value::MakeObject();
                 jl.Set("language", Value::MakeString(f.language));
                 jl.Set("aspect", Value::MakeString(ToString(f.aspect)));
@@ -246,8 +268,21 @@ json::Value Catalog::ToJson() const {
                 langs.Push(std::move(jl));
             }
             je.Set("languages", std::move(langs));
+            if (!e.downloads.empty() && !userMarksOnly) {
+                Value dls = Value::MakeArray();
+                for (auto& d : e.downloads) {
+                    Value jd = Value::MakeObject();
+                    jd.Set("url", Value::MakeString(d.url));
+                    if (!d.label.empty()) jd.Set("label", Value::MakeString(d.label));
+                    if (!d.sha256.empty()) jd.Set("sha256", Value::MakeString(d.sha256));
+                    if (d.sizeBytes) jd.Set("sizeBytes", Value::MakeNumber((double)*d.sizeBytes));
+                    dls.Push(std::move(jd));
+                }
+                je.Set("downloads", std::move(dls));
+            }
             eds.Push(std::move(je));
         }
+        if (userMarksOnly && eds.Items().empty()) continue;
         jg.Set("editions", std::move(eds));
         games.Push(std::move(jg));
     }

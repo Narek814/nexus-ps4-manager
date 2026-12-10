@@ -62,7 +62,9 @@ $(INTDIR)/core_%.o: core/%.cpp $(wildcard core/*.h)
 # Тесты ядра на хост-машине (Linux), без тулчейна PS4.
 test:
 	mkdir -p build-tests
-	g++ -std=gnu++17 -Wall -Wextra -O1 -g -fsanitize=address,undefined $(COREFILES) tests/core_tests.cpp -o build-tests/core_tests
+	g++ -std=gnu++17 -Wall -Wextra -O1 -g -fsanitize=address,undefined -pthread $(COREFILES) tests/core_tests.cpp -o build-tests/core_tests
+	g++ -std=gnu++17 -Wall -Wextra -O1 -g -fsanitize=address,undefined -pthread $(COREFILES) tests/io_tests.cpp -o build-tests/io_tests
 	./build-tests/core_tests
+	./build-tests/io_tests
 
 .PHONY: all test
