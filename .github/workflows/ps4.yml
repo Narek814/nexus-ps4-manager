@@ -1,0 +1,18 @@
+name: ps4-pkg
+on:
+  push:
+    paths: ['ps4/**', '.github/workflows/ps4.yml']
+  workflow_dispatch:
+jobs:
+  pkg:
+    runs-on: ubuntu-latest
+    container: openorbisofficial/toolchain:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PKG
+        working-directory: ps4
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusPs4Manager-pkg
+          path: ps4/*.pkg

@@ -1,0 +1,7 @@
+build/
+*.pkg
+pkg.gp4
+eboot.bin
+sce_sys/param.sfo
+sce_sys/about/right.sprx
+sce_module/*.prx
