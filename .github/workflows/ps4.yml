@@ -10,8 +10,8 @@ jobs:
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1'
     steps:
       - uses: actions/checkout@v4
-      - name: Install clang/lld
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq clang-18 lld-18 && sudo ln -sf /usr/bin/clang++-18 /usr/local/bin/clang++ && sudo ln -sf /usr/bin/clang-18 /usr/local/bin/clang && sudo ln -sf /usr/bin/ld.lld-18 /usr/local/bin/ld.lld
+      - name: Install clang/lld and libssl1.1 (needed by PkgTool.Core)
+        run: wget -q http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2_amd64.deb && sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2_amd64.deb && sudo apt-get update -qq && sudo apt-get install -y -qq clang-18 lld-18 && sudo ln -sf /usr/bin/clang++-18 /usr/local/bin/clang++ && sudo ln -sf /usr/bin/clang-18 /usr/local/bin/clang && sudo ln -sf /usr/bin/ld.lld-18 /usr/local/bin/ld.lld
       - name: Install OpenOrbis toolchain (latest release)
         env:
           GH_TOKEN: ${{ github.token }}
